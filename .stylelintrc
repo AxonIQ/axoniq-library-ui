@@ -1,5 +1,5 @@
 {
-  "extends": "stylelint-config-standard",
+  "extends": ["stylelint-config-standard", "@stylistic/stylelint-config"],
   "rules": {
     "comment-empty-line-before": null,
     "no-descending-specificity": null,
@@ -19,6 +19,8 @@
     "selector-class-pattern": null,
     "selector-not-notation": null,
     "shorthand-property-no-redundant-values": null,
-    "value-keyword-case": null
+    "@stylistic/max-line-length": null,
+    "@stylistic/string-quotes": null,
+    "value-keyword-case": ["lower", { "camelCaseSvgKeywords": true }]
   }
 }
