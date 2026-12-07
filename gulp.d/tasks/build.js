@@ -52,9 +52,8 @@ module.exports = (src, dest, preview) => () => {
     //postcssVar({ importFrom: path.join(src, 'css', 'vars.css'), preserve: preview }),
     preview ? postcssCalc : () => {}, // cssnano already applies postcssCalc
     autoprefixer,
-    preview
-      ? () => {}
-      : (css, result) => cssnano({ preset: 'default' })(css, result).then(() => postcssPseudoElementFixer(css, result)),
+    preview ? () => {} : cssnano(),
+    preview ? () => {} : { postcssPlugin: 'pseudo-element-fixer', OnceExit: postcssPseudoElementFixer },
   ]
 
   return merge(
