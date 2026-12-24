@@ -112,6 +112,22 @@
       </section>
       {{/if}}
 
+      {{#if (lookup site.components 'axoniq-clarity-reference')}}
+      <section class="product-group" data-product="clarity" data-product-name="Axoniq Clarity" data-product-icon="clarity">
+        <header class="product-group-head">
+          <span class="product-group-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="16" y1="16" x2="21" y2="21"/></svg></span>
+          <span class="product-group-name">Axoniq Clarity</span>
+        </header>
+        <ul class="product-versions">
+          {{#with (lookup site.components 'axoniq-clarity-reference')}}
+          {{#each versions}}
+          <li><a role="menuitem" class="product-version" data-version="{{version}}" href="{{{relativize url}}}"><span class="pv-num">{{#if displayVersion}}{{displayVersion}}{{else}}{{#if version}}{{version}}{{else}}Reference{{/if}}{{/if}}</span>{{#if (eq version ../latest.version)}}<span class="pv-tag pv-tag--latest">Latest</span>{{/if}}{{#if prerelease}}<span class="pv-tag pv-tag--dev">Dev</span>{{/if}}</a></li>
+          {{/each}}
+          {{/with}}
+        </ul>
+      </section>
+      {{/if}}
+
       {{!--
         Extensions: one flat product-group per extension component, generated
         at build time by nav-assembler.js (see nav-extension-products.hbs) —
