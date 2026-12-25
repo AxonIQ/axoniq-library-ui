@@ -452,13 +452,24 @@ main > .page_content {
   font-style: normal;
 }
 
-/* Admonitions */
+/* Admonitions. The accent is a bar inside the card, never a colored side of its border. */
 .doc .admonitionblock {
+  position: relative;
   margin: 20px 0;
   border: 1px solid var(--color-border-primary);
   border-radius: var(--radius-lg);
   overflow: hidden;
-  background: transparent;
+  background: var(--admon-bg);
+}
+
+.doc .admonitionblock::before,
+.needs-improvement::after {
+  content: "";
+  position: absolute;
+  inset: 4px auto 4px 4px;
+  width: 3px;
+  border-radius: var(--radius-full);
+  background: var(--admon-solid);
 }
 
 .doc .admonitionblock > table {
@@ -489,61 +500,55 @@ main > .page_content {
 }
 
 .doc .admonitionblock .icon i {
-  background: transparent !important;
+  background: var(--admon-solid) !important;
   border: 0 !important;
+  border-radius: var(--radius-full);
   padding: 0 !important;
   display: inline-flex;
+  align-items: center;
+  justify-content: center;
   width: 20px;
   height: 20px;
 }
-.doc .admonitionblock.note { border-left: 3px solid var(--color-admon-note-fg); }
-.doc .admonitionblock.tip { border-left: 3px solid var(--color-admon-tip-fg); }
-.doc .admonitionblock.warning { border-left: 3px solid var(--color-admon-warning-fg); }
-.doc .admonitionblock.caution { border-left: 3px solid var(--color-admon-caution-fg); }
-.doc .admonitionblock.important { border-left: 3px solid var(--color-admon-important-fg); }
 
-.fa.icon-note::before,
-.fa.icon-tip::before,
-.fa.icon-warning::before,
-.fa.icon-caution::before,
-.fa.icon-important::before {
-  font-family: var(--font-awesome) !important;
-  position: static !important;
-  left: 0 !important;
-  background: transparent !important;
-  border: 0 !important;
-  padding: 0 !important;
-  border-radius: 0 !important;
-  min-width: 0 !important;
-  font-size: 18px !important;
-  font-weight: 400 !important;
-  line-height: 1;
-  display: inline-block;
+.doc .admonitionblock.note {
+  --admon-solid: var(--color-admon-note-solid);
+  --admon-bg: var(--color-admon-note-bg);
+  --admon-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M12 2a2.75 2.75 0 1 0 0 5.5 2.75 2.75 0 0 0 0-5.5zM12 10a2.5 2.5 0 0 0-2.5 2.5v7a2.5 2.5 0 0 0 5 0v-7A2.5 2.5 0 0 0 12 10z'/%3E%3C/svg%3E");
 }
 
-.fa.icon-note::before {
-  content: "\f05a";
-  color: var(--color-admon-note-fg) !important;
+.doc .admonitionblock.tip {
+  --admon-solid: var(--color-admon-tip-solid);
+  --admon-bg: var(--color-admon-tip-bg);
+  --admon-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M12 1.5A7.5 7.5 0 0 0 7.5 15c.9.7 1.5 1.6 1.5 2.5h6c0-.9.6-1.8 1.5-2.5A7.5 7.5 0 0 0 12 1.5zM9 19h6v1a3 3 0 0 1-6 0z'/%3E%3C/svg%3E");
 }
 
-.fa.icon-tip::before {
-  content: "\f0eb";
-  color: var(--color-admon-tip-fg) !important;
+.doc .admonitionblock.warning {
+  --admon-solid: var(--color-admon-warning-solid);
+  --admon-bg: var(--color-admon-warning-bg);
+  --admon-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M10.1 3a2.2 2.2 0 0 1 3.8 0l8.6 14.9a2.2 2.2 0 0 1-1.9 3.3H3.4a2.2 2.2 0 0 1-1.9-3.3zM10.7 8v6.5h2.6V8zM12 16a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z'/%3E%3C/svg%3E");
 }
 
-.fa.icon-warning::before {
-  content: "\f071";
-  color: var(--color-admon-warning-fg) !important;
+.doc .admonitionblock.caution {
+  --admon-solid: var(--color-admon-caution-solid);
+  --admon-bg: var(--color-admon-caution-bg);
+  --admon-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M12 2a2.5 2.5 0 0 0-2.5 2.5v7a2.5 2.5 0 0 0 5 0v-7A2.5 2.5 0 0 0 12 2zM12 16.5a2.75 2.75 0 1 0 0 5.5 2.75 2.75 0 0 0 0-5.5z'/%3E%3C/svg%3E");
 }
 
-.fa.icon-caution::before {
-  content: "\f06a";
-  color: var(--color-admon-caution-fg) !important;
+.doc .admonitionblock.important {
+  --admon-solid: var(--color-admon-important-solid);
+  --admon-bg: var(--color-admon-important-bg);
+  --admon-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M12 1.8l3.1 6.4 7.1 1-5.1 5 1.2 7L12 17.9l-6.3 3.3 1.2-7-5.1-5 7.1-1z'/%3E%3C/svg%3E");
 }
 
-.fa.icon-important::before {
-  content: "\f005";
-  color: var(--color-admon-important-fg) !important;
+/* Solid icons in the stylesheet: an icon font shows an outline or an empty box when it can't load */
+.doc .admonitionblock > table > tbody > tr > td.icon i::before {
+  content: "";
+  position: static;
+  width: 12px;
+  height: 12px;
+  background: var(--color-white);
+  mask: var(--admon-icon) center / contain no-repeat;
 }
 
 /* Tables */
@@ -633,10 +638,12 @@ main > .page_content {
 
 /* Needs-improvement panel */
 .needs-improvement {
+  --admon-solid: var(--color-admon-warning-solid);
+
+  position: relative;
   background: var(--color-admon-warning-bg);
   color: var(--color-text-primary);
   border: 1px solid var(--color-border-primary);
-  border-left: 3px solid var(--color-admon-warning-fg);
   border-radius: var(--radius-lg);
   padding: 12px 16px;
   margin: 24px;
@@ -656,7 +663,7 @@ main > .page_content {
   width: 22px;
   height: 22px;
   border-radius: var(--radius-full);
-  background: var(--color-admon-warning-fg);
+  background: var(--admon-solid);
   color: var(--color-white);
   flex: 0 0 auto;
 }
@@ -2279,15 +2286,49 @@ main { padding-top: 40px; }
 .doc .tabs .tabpanel.is-hidden { display: none !important; }
 
 /* ============================================================
-   ADMONITION FIX — hide default label (Tip / Note), keep left-border accent
-   doc.css floats td.icon as an absolutely-positioned pill that renders
-   OVER the left border. Neutralize that and render the icon inline.
+   ADMONITION FIX: hide default label (Tip / Note), the bar and the icon show the type
+   doc.css floats td.icon as an absolutely-positioned pill over
+   the edge of the box. Neutralize that and render the icon inline.
    ============================================================ */
 /* part of the admonition-icon fix above, overrides earlier table rule */
 /* stylelint-disable-next-line no-duplicate-selectors */
 .doc .admonitionblock > table {
   table-layout: auto !important;
   position: static !important;
+  margin: 0;
+  background: transparent;
+}
+
+/* A definition list in a callout is a table too: no box of its own, and each term on the line of its description */
+.doc .admonitionblock .hdlist > table {
+  width: auto;
+  margin: 12px 0 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.doc .admonitionblock .hdlist td {
+  padding: 0 24px 4px 0;
+  border: 0;
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.doc .admonitionblock .hdlist tr:last-child td { padding-bottom: 0; }
+
+.doc .admonitionblock .hdlist td p {
+  margin: 0;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+/* Code in a callout is a shade of the callout, not a gray box on top of it */
+.doc .admonitionblock .listingblock > .content,
+.doc .admonitionblock .literalblock > .content,
+.doc .admonitionblock :not(pre) > code {
+  border-color: transparent;
+  background: color-mix(in oklab, var(--admon-solid) 9%, transparent);
 }
 
 /* Phase 3 admonition-icon fix overrides earlier td.icon rule */
@@ -2299,23 +2340,22 @@ main { padding-top: 40px; }
   color: inherit !important;
   border-radius: 0 !important;
   text-transform: none !important;
-  width: 44px !important;
+  width: 48px !important;
   height: auto !important;
-  padding: 14px 0 14px 16px !important;
+  padding: 15px 0 14px 18px !important; /* the icon in the middle of the first line */
   text-align: left;
   vertical-align: top;
 }
 
 .doc .admonitionblock > table > tbody > tr > td.icon .title,
 .doc .admonitionblock > table > tbody > tr > td.icon > .title {
-  /* Hide the built-in "Tip"/"Note"/"Warning" label text; the colored border-left is enough */
+  /* Hide the built-in "Tip"/"Note"/"Warning" label text; the bar and the icon are enough */
   display: none !important;
 }
 
 .doc .admonitionblock > table > tbody > tr > td.icon i {
-  font-size: 16px !important;
   font-weight: 400 !important;
-  height: auto !important;
+  height: 20px !important;
 }
 /* doc.css injects the label text via `i::after { content: attr(title) }` — suppress it */
 .doc .admonitionblock > table > tbody > tr > td.icon i::after {
@@ -2323,7 +2363,8 @@ main { padding-top: 40px; }
 }
 
 .doc .admonitionblock > table > tbody > tr > td.content {
-  padding: 14px 16px 14px 8px !important;
+  padding: 14px 16px 14px 10px !important;
+  max-width: 0; /* a long line of code scrolls in its block, and doesn't widen the callout */
   border: 0 !important;
   background: transparent !important;
 }
@@ -2333,6 +2374,23 @@ main { padding-top: 40px; }
   font-weight: 600 !important;
   font-size: 14px !important;
   margin: 0 0 6px !important;
+}
+
+/* The padding of the box is the space around its content: no margin of the first and last block on top of it */
+.doc .admonitionblock > table > tbody > tr > td.content > :first-child:not(.title),
+.doc .admonitionblock > table > tbody > tr > td.content > :first-child:not(.title) > :first-child,
+.doc .admonitionblock > table > tbody > tr > td.content > :first-child:not(.title) > :first-child > li:first-child,
+.doc .admonitionblock > table > tbody > tr > td.content > :first-child:not(.title) > :first-child > li:first-child > :first-child,
+.doc .admonitionblock > table > tbody > tr > td.content > .title + *,
+.doc .admonitionblock > table > tbody > tr > td.content > .title + * > :first-child {
+  margin-top: 0;
+}
+
+.doc .admonitionblock > table > tbody > tr > td.content > :last-child,
+.doc .admonitionblock > table > tbody > tr > td.content > :last-child > :last-child,
+.doc .admonitionblock > table > tbody > tr > td.content > :last-child > :last-child > li:last-child,
+.doc .admonitionblock > table > tbody > tr > td.content > :last-child > :last-child > li:last-child > :last-child {
+  margin-bottom: 0;
 }
 
 /* Make sure nested admonitions inside exampleblock / openblock don't stack borders */
