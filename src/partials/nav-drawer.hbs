@@ -6,7 +6,7 @@
    - body: {{> nav-generated}} — the nav tree, assembled at build time by the
      `nav-assembler` Antora extension from nav-manifest.js + each component's
      nav.adoc.
-   - footer: Axoniq Platform link (theme switcher now lives in the topbar).
+   - footer: Axoniq Platform link (the theme switcher is in the topbar, and on phones above this footer).
   app.js syncs the header pill to the version matching the current URL and marks
   the active version; nothing here is hand-maintained per release.
 --}}
@@ -143,6 +143,12 @@
 
   <div class="drawer-body">
     {{> (navPartial page.component.name page.version) }}
+  </div>
+
+  {{!-- Phones only: the topbar has no room for it there --}}
+  <div class="drawer-theme">
+    <span>Theme</span>
+    {{> theme-switch}}
   </div>
 
   <div class="drawer-footer">
