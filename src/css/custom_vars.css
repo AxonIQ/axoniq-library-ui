@@ -109,10 +109,11 @@
   --color-bg-kbd: var(--color-white);
 
   /* Border */
-  --color-border-primary: var(--color-neutral-200);
-  --color-border-secondary: var(--color-neutral-100);
+  /* gray-200 and gray-300 of the brand */
+  --color-border-primary: #e9eaeb;
+  --color-border-secondary: #e9eaeb;
   --color-border-tertiary: rgb(0 0 0 / 0.06);
-  --color-border-strong: var(--color-neutral-300);
+  --color-border-strong: #d5d7da;
   --color-border-brand: var(--color-neutral-900);
 
   /* Foreground icon colors */
