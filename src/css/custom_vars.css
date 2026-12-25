@@ -138,6 +138,13 @@
   --color-admon-important-fg: var(--color-red-600);
   --color-admon-important-bg: var(--color-red-50);
 
+  /* The bar and the circle of the icon, in both themes: dark enough for a white icon */
+  --color-admon-note-solid: var(--color-blue-600);
+  --color-admon-tip-solid: var(--color-green-600);
+  --color-admon-warning-solid: var(--color-yellow-700);
+  --color-admon-caution-solid: var(--color-orange-600);
+  --color-admon-important-solid: var(--color-red-600);
+
   /* ---------- RADII ---------- */
   --radius-none: 0;
   --radius-xs: 2px;
@@ -429,8 +436,8 @@ html[data-theme="dark"] {
   --color-admon-note-bg: rgb(30 58 138 / 0.18);
   --color-admon-tip-bg: rgb(20 83 45 / 0.18);
   --color-admon-warning-bg: rgb(113 63 18 / 0.18);
-  --color-admon-caution-bg: rgb(124 45 18 / 0.22);
-  --color-admon-important-bg: rgb(127 29 29 / 0.22);
+  --color-admon-caution-bg: rgb(124 45 18 / 0.14);
+  --color-admon-important-bg: rgb(127 29 29 / 0.14);
   --color-admon-note-fg: var(--color-blue-400);
   --color-admon-tip-fg: var(--color-green-400);
   --color-admon-warning-fg: var(--color-yellow-300);
@@ -502,8 +509,8 @@ html[data-theme="dark"] {
     --color-admon-note-bg: rgb(30 58 138 / 0.18);
     --color-admon-tip-bg: rgb(20 83 45 / 0.18);
     --color-admon-warning-bg: rgb(113 63 18 / 0.18);
-    --color-admon-caution-bg: rgb(124 45 18 / 0.22);
-    --color-admon-important-bg: rgb(127 29 29 / 0.22);
+    --color-admon-caution-bg: rgb(124 45 18 / 0.14);
+    --color-admon-important-bg: rgb(127 29 29 / 0.14);
     --color-admon-note-fg: var(--color-blue-400);
     --color-admon-tip-fg: var(--color-green-400);
     --color-admon-warning-fg: var(--color-yellow-300);
