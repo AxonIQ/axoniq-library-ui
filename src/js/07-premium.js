@@ -35,7 +35,6 @@
   function makeMark (size, extraClass) {
     var span = document.createElement('span')
     span.className = 'premium-mark' + (extraClass ? ' ' + extraClass : '')
-    span.setAttribute('data-tooltip', TOOLTIP_TEXT)
     span.setAttribute('role', 'img')
     span.setAttribute('aria-label', TOOLTIP_TEXT)
     span.appendChild(makeIcon(size))

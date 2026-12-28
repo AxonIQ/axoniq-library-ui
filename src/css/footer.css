@@ -2,14 +2,19 @@ footer.footer {
   display: flex;
   justify-content: center;
   align-items: center;
-  font-size: calc(15 / var(--rem-base) * 1rem);
-  line-height: var(--footer-line-height);
-  padding: 1.5rem;
+  font-size: 13px;
+  line-height: 20px;
+  padding: 12px 24px;
   margin: 0;
 }
 
 .footer p {
-  margin: 0.5rem 0;
+  margin: 0;
+}
+
+/* The counter pixel takes no room */
+.footer img {
+  position: absolute;
 }
 
 .footer a {
