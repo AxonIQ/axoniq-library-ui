@@ -113,6 +113,7 @@
   --color-border-primary: #e9eaeb;
   --color-border-secondary: #e9eaeb;
   --color-border-tertiary: rgb(0 0 0 / 0.06);
+  --color-border-subtle: color-mix(in sRGB, var(--color-text-primary) 6%, transparent); /* the home pages, in both themes */
   --color-border-strong: #d5d7da;
   --color-border-brand: var(--color-neutral-900);
 

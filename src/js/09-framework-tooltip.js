@@ -25,7 +25,17 @@
 
   function place () {
     var mark = current.getBoundingClientRect()
-    var left = Math.max(GAP, Math.min(mark.left, document.documentElement.clientWidth - tip.offsetWidth - GAP))
+    var width = document.documentElement.clientWidth
+    var menu = current.closest('.drawer')
+    var beside = menu && menu.getBoundingClientRect().right + GAP
+    // Beside the menu, as below the mark it covers the next items
+    if (beside && beside + tip.offsetWidth + GAP <= width) {
+      tip.classList.remove('is-above')
+      tip.style.left = beside + 'px'
+      tip.style.top = Math.min(mark.top, window.innerHeight - tip.offsetHeight - GAP) + 'px'
+      return
+    }
+    var left = Math.max(GAP, Math.min(mark.left, width - tip.offsetWidth - GAP))
     var above = mark.bottom + GAP + tip.offsetHeight > window.innerHeight
     tip.classList.toggle('is-above', above)
     tip.style.left = left + 'px'

@@ -1242,7 +1242,7 @@ body.product-home main > .page_content {
 }
 
 /* The figure of the Axoniq Clarity home: what reports to it, and what comes out */
-body.product-home main { --color-border-primary: color-mix(in sRGB, var(--color-text-primary) 6%, transparent); }
+body.product-home main { --color-border-primary: var(--color-border-subtle); }
 
 .doc .ax-flow {
   container-type: inline-size;
